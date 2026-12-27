@@ -1,0 +1,4 @@
+# Runtime (desktop game)
+PySide6==6.12.1
+# only for packing it into an exe
+pyinstaller==6.21.0

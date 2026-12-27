@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Full-screen theme without a title bar, black background like the game -->
+    <style name="MiZokuTheme" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/mizoku_hintergrund</item>
+        <item name="android:statusBarColor">@color/mizoku_hintergrund</item>
+        <item name="android:navigationBarColor">@color/mizoku_hintergrund</item>
+    </style>
+</resources>

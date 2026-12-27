@@ -1,0 +1,4 @@
+# Line endings: gradlew only runs with LF (Linux/macOS), .bat needs CRLF
+gradlew text eol=lf
+*.bat text eol=crlf
+*.jar binary

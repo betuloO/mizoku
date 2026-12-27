@@ -1,0 +1,35 @@
+# Python
+.venv/
+__pycache__/
+
+# Build output (PyInstaller, APK, release files)
+build/
+dist/
+
+# Personal save games, settings and puzzles generated while playing.
+# The puzzle stock in data/ is shipped content and stays tracked.
+spielstand*.json
+einstellungen.json
+gespielt.json
+pit_eigen.json
+technik_raetsel.json
+killer_gespielt.json
+killer_eigen.json
+
+# Android: Gradle caches, build output, machine-specific SDK path
+android/.gradle/
+android/app/build/
+android/local.properties
+# copied from mobile/MiZoku.html during the build
+android/app/src/main/assets/
+
+# Signing key and its credentials never belong in the repository
+*.keystore
+*.jks
+android/schluessel.properties
+
+# Local notes and test photos - not part of the repository
+CLAUDE.md
+.claude/
+*.code-workspace
+mobile/testfotos/

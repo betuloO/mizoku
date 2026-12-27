@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Game background (same value as the CSS variable "hintergrund") -->
+    <color name="mizoku_hintergrund">#0d0d0d</color>
+    <!-- Background layer of the adaptive app icon -->
+    <color name="icon_hintergrund">#0d0d0d</color>
+</resources>

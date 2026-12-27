@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The app works completely offline and needs just ONE permission: CAMERA for the
+     built-in viewfinder of the photo import ("place the Sudoku in the frame"). It is
+     OPTIONAL: if it is denied, the game falls back to the camera APP, which needs no
+     permission. That is also why the camera is listed as a feature that is NOT required:
+     the app runs on a device without a camera, too. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+    <!-- Since Android 11 an app only sees other apps it names here. Without this block the
+         photo import finds no camera. -->
+    <queries>
+        <intent>
+            <action android:name="android.media.action.IMAGE_CAPTURE" />
+        </intent>
+    </queries>
+
+    <application
+        android:label="${appLabel}"
+        android:icon="@mipmap/${appIcon}"
+        android:allowBackup="true"
+        android:theme="@style/MiZokuTheme">
+
+        <!-- Portrait only. In landscape the grid shrinks to 21px per cell and the page
+             would have to scroll vertically, which is unplayable with notes (measured at
+             724x361). Nobody rotates here on purpose, but it does happen by accident.
+             configChanges stays: it keeps the WebView from being recreated on other
+             configuration changes (keyboard, font size). -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Passes exactly one file in the app's cache (the Sudoku photo just taken) on to
+             the camera app. exported="false": only someone who receives the address
+             through an intent may open it; the GRANT_URI flags set when starting the
+             camera take care of that. The authority depends on the applicationId, so that
+             a variant has its own and both apps can stay installed side by side. -->
+        <provider
+            android:name=".FotoProvider"
+            android:authorities="${applicationId}.fotos"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
+    </application>
+
+</manifest>

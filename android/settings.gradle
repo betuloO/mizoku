@@ -1,0 +1,16 @@
+// Basic Gradle configuration: where plugins/libraries are loaded from
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+rootProject.name = "MiZoku"
+include ":app"

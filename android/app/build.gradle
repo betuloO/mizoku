@@ -1,0 +1,82 @@
+// Build file of the app itself
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "de.mizoku.app"
+    compileSdk 34
+
+    defaultConfig {
+        // applicationId (the app's identity on Android) and the app name can be
+        // overridden through Gradle properties. Without a property the defaults apply =
+        // the normal app (baue_apk.ps1 needs no change). A variant can pass
+        // -PappId/-PappLabel/-PappIcon and gets an identity of its OWN -> installable
+        // next to the original. The namespace stays de.mizoku.app (code/R class), only
+        // the applicationId differs - that is enough for a parallel install.
+        applicationId project.findProperty("appId") ?: "de.mizoku.app"
+        minSdk 24            // Android 7.0 (2016) and newer
+        targetSdk 34
+        // On EVERY release: raise versionCode by 1 (that is how Android recognises an
+        // update) and give versionName a readable value. The HTML picks up versionName
+        // from here (mobile/baue_index.py) and shows it in the "?" help - without it any
+        // bug report from outside is worthless, because nobody knows which build is
+        // meant.
+        versionCode 5
+        versionName "1.3.1"
+        manifestPlaceholders = [
+            appLabel: project.findProperty("appLabel") ?: "MiZoku",
+            appIcon:  project.findProperty("appIcon")  ?: "ic_launcher",
+        ]
+    }
+
+    // Signing key: the key itself and its password are NOT in the repository (whoever
+    // has them can forge updates of the app). Gradle reads both from
+    // android/schluessel.properties - that file is in .gitignore and points to the key
+    // outside the project:
+    //
+    //     storeFile=C:/path/to/mizoku.keystore
+    //     storePassword=...
+    //     keyAlias=...
+    //     keyPassword=...
+    //
+    // If the file is missing (e.g. in a fresh clone), the debug key is used: the APK
+    // runs, but it can NOT update an installed official MiZoku app.
+    def schluesselDatei = rootProject.file("schluessel.properties")
+    def schluessel = new Properties()
+    if (schluesselDatei.exists()) {
+        schluesselDatei.withInputStream { schluessel.load(it) }
+    }
+
+    signingConfigs {
+        eigene {
+            if (schluesselDatei.exists()) {
+                storeFile file(schluessel["storeFile"])
+                storePassword schluessel["storePassword"]
+                keyAlias schluessel["keyAlias"]
+                keyPassword schluessel["keyPassword"]
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (schluesselDatei.exists()) {
+                signingConfig signingConfigs.eigene
+            } else {
+                logger.warn("android/schluessel.properties fehlt - signiere mit dem Debug-Schluessel")
+                signingConfig signingConfigs.debug
+            }
+        }
+    }
+}
+
+// Before every build, copy the current mobile version of the game into the app assets -
+// mobile/vorlage.html stays the only source, the APK is just a wrapper around the same
+// MiZoku.html.
+tasks.register("kopiereSpiel", Copy) {
+    from "../../mobile/MiZoku.html"
+    into "src/main/assets"
+}
+preBuild.dependsOn "kopiereSpiel"
