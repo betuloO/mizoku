@@ -167,8 +167,8 @@ class KillerAuswahl(HintergrundWidget):
         self.titel.setAlignment(Qt.AlignCenter)
         layout.addWidget(self.titel)
 
-        self.unter = QLabel("Keine vorgegebenen Zahlen - die Käfig-Summen sind "
-                            "alles, was du hast.")
+        self.unter = QLabel("Die Käfig-Summen führen zur Lösung - auf den leichteren "
+                            "Stufen helfen ein paar Startziffern.")
         self.unter.setAlignment(Qt.AlignCenter)
         layout.addWidget(self.unter)
 

@@ -862,7 +862,7 @@
     z-index: 1;
   }
   /* all close crosses: otherwise .meldung button{flex:1} stretches them */
-  #stufenSchliessen, #eigenesSchliessen, #anleitungKopfZu {
+  #stufenSchliessen, #eigenesSchliessen, #fotoSchliessen, #anleitungKopfZu {
     flex: 0 0 auto; width: 30px; padding: 0; height: 30px;
     font-family: Arial, sans-serif; font-size: 15px; line-height: 1;
   }
@@ -1250,8 +1250,8 @@
       <li><b>Colour markers</b>: tap one of the 2 colour buttons on the right of the hint line above the digit bar, then tap cells - each gets a coloured frame (tap again to remove it). The frames only show while that colour is active. Purely a memory aid, independent of digits and notes; tapping the colour button again ends marking.</li>
       <li><b>Notepad</b> (✎ at the top): room for free-form thoughts on the puzzle - it is saved with the game.</li>
       <li><b>Undo</b>: takes back your last entry.</li>
-      <li><b>Level 1-9</b>: difficulty by the number of givens - level 1 has many given digits (easy), level 9 only a few (hard). Changing it starts a new puzzle after a confirmation.</li>
-      <li><b>Saving</b> happens automatically - just close the app and carry on later. On top of that there are <b>“S” and “L”</b> above the digit bar: one slot for putting a puzzle aside deliberately. “S” stores the current puzzle there, “L” brings it back - handy for parking a stubborn puzzle and playing something else meanwhile. Both ask first, and say what is being saved or loaded.</li>
+      <li><b>Level 1-9</b>: difficulty by the number of givens - level 1 has many given digits (easy), level 9 only a few (hard; 8 and 9 are about the same). Changing it starts a new puzzle after a confirmation.</li>
+      <li><b>Saving</b> happens automatically - just close the app and carry on later. On top of that there are <b>“S” and “L”</b> above the digit bar: one slot for putting a puzzle aside deliberately. “S” stores the current puzzle there, “L” brings it back - handy for parking a stubborn puzzle and playing something else meanwhile. “L” asks first, “S” only when it would overwrite a saved puzzle - and both say which one is affected.</li>
     </ul>
     <details class="txt-en" data-modus="pit">
       <summary>Into the Pit I–VI + Expert</summary>
@@ -1270,7 +1270,7 @@
     <details class="txt-en" data-modus="killer">
       <summary>Killer: Beginner–Expert</summary>
       <div>(at the bottom of the level list): killer sudoku - the grid is divided into <b>cages</b> (dashed outline, small sum in the top left corner). The digits of a cage add up to that sum and must not repeat inside the cage; otherwise the normal sudoku rules apply. The easier levels reveal a few digits to get you started: <b>Beginner</b> three, <b>Easy</b> two, <b>Medium</b> one. <b>Hard</b> and <b>Expert</b> get none - there the puzzle starts with no digits at all, as classic killer does. Reveal, Check, Notes, stamping, Undo and <b>Explain (💡)</b> all work as usual - the 💡 uses a separate solver for killer that knows cage combinations and the rule of 45. On <b>Hard</b> and <b>Expert</b> the first twenty or so steps only eliminate candidates until the first digit falls - that is normal there and part of the appeal; on the easier levels eliminating and placing alternate from the start.<br>
-      <b>Cage helper</b>: the line above the grid always shows the cage of the cell you tapped and which digit combinations are still possible for it ("Cage 15 in 2: 69 78"). Tap the line (or "Cage helper" in the digit pad) and a drawer slides up from the bottom: it lists every possible combination, you tap away the impossible ones, and below that you read off what follows - which digit must be somewhere in the cage, and which cannot occur in it at all. It is remembered per cage and saved with the game; "Reset" clears the current cage. Deliberately separate from your cell notes.<br>
+      <b>Cage helper</b>: the line above the grid always shows the cage of the cell you tapped and which digit combinations are still possible for it ("Cage 15 in 2 cells: 69 78"). Tap the line (or "Cage helper" in the digit pad) and a drawer slides up from the bottom: it lists every possible combination, you tap away the impossible ones, and below that you read off what follows - which digit must be somewhere in the cage, and which cannot occur in it at all. It is remembered per cage and saved with the game; "Reset" clears the current cage. Deliberately separate from your cell notes.<br>
       As with Into the Pit, the header line shows "X of Y still new"; "+ more" generates up to 10 new killer puzzles of that level (the run takes about a minute). New puzzles are rare on "Hard" and "Expert" - the batch does not always fill up there, and a second tap keeps searching.</div>
     </details>
     <details class="txt-en" data-modus="eigenes">
@@ -1297,8 +1297,8 @@
       <li><b>Farben markieren</b>: einen der 2 Farbknöpfe rechts in der Hinweis-Zeile über der Ziffernleiste antippen, dann Zellen antippen - jede bekommt einen farbigen Rahmen (nochmal antippen entfernt ihn). Die Rahmen erscheinen nur, solange die Farbe aktiv ist. Rein zum Merken, unabhängig von Ziffern/Notizen; nochmal auf den Farbknopf beendet das Markieren.</li>
       <li><b>Merkzettel</b> (✎ oben): Platz für freie Gedanken zum Rätsel - wird mitgespeichert.</li>
       <li><b>Undo</b>: nimmt die letzte Eingabe zurück.</li>
-      <li><b>Stufe 1-9</b>: Schwierigkeit über die Menge der Vorgaben - Stufe 1 hat viele vorgegebene Ziffern (leicht), Stufe 9 nur wenige (schwer). Ein Wechsel startet nach Nachfrage ein neues Rätsel.</li>
-      <li><b>Speichern</b> passiert automatisch - einfach schließen und später weiterspielen. Zusätzlich gibt es <b>„S“ und „L“</b> über der Ziffernleiste: EIN Platz zum bewussten Weglegen. „S“ legt das laufende Rätsel dort ab, „L“ holt es zurück - gut, um ein zähes Rätsel zu parken und zwischendurch etwas anderes zu spielen. Beide fragen vorher nach und sagen dabei, was gespeichert bzw. geladen wird.</li>
+      <li><b>Stufe 1-9</b>: Schwierigkeit über die Menge der Vorgaben - Stufe 1 hat viele vorgegebene Ziffern (leicht), Stufe 9 nur wenige (schwer; 8 und 9 sind etwa gleich). Ein Wechsel startet nach Nachfrage ein neues Rätsel.</li>
+      <li><b>Speichern</b> passiert automatisch - einfach schließen und später weiterspielen. Zusätzlich gibt es <b>„S“ und „L“</b> über der Ziffernleiste: EIN Platz zum bewussten Weglegen. „S“ legt das laufende Rätsel dort ab, „L“ holt es zurück - gut, um ein zähes Rätsel zu parken und zwischendurch etwas anderes zu spielen. „L“ fragt vorher nach, „S“ nur, wenn dabei ein gespeichertes Rätsel überschrieben würde - und beide sagen, um welches es geht.</li>
     </ul>
     <details class="txt-de" data-modus="pit">
       <summary>Into the Pit I–VI + Experte</summary>
@@ -1349,7 +1349,7 @@
            leads nowhere (the WebView tries to load the address itself) unless MainActivity
            intercepts it. Readable text, however, works everywhere. -->
       <span data-en="Fonts:">Schriften:</span>
-      „Griffy" © 2012 Font Diner, Inc. · „Metal Mania" © 2012 Open Window –
+      Griffy © 2012 Font Diner, Inc. · Metal Mania © 2012 Open Window –
       <span data-en="both under the SIL Open Font License 1.1">beide unter der
       SIL Open Font License 1.1</span>, scripts.sil.org/OFL
     </div>
@@ -1537,8 +1537,8 @@ const EN = {
   "Über der Ziffernleiste: „123“ füllt alle Notizen aus den gesetzten Zahlen. „S“ speichert das laufende Rätsel, „L“ holt es zurück - ein Platz, zum Weglegen und später Weiterspielen. Rechts zwei Farben zum Markieren von Feldern, unabhängig von Ziffern und Notizen.":
     "Above the digit bar: \"123\" fills in every note from the digits already placed. \"S\" saves the current puzzle, \"L\" brings it back - one slot, to put a puzzle aside and pick it up later. On the right two colours for marking cells, separate from digits and notes.",
   "Die Glühbirne": "The light bulb",
-  "Sie erklärt den nächsten logischen Schritt und markiert die beteiligten Felder. Sie verrät nicht die Lösung, sondern zeigt, wie man weiterkommt. Daneben liegen ✎ für einen Merkzettel zum Rätsel und ? für die ausführliche Anleitung.":
-    "It explains the next logical step and marks the cells involved. It does not give away the answer, it shows you how to get there. Next to it are ✎ for a notepad on this puzzle and ? for the full instructions.",
+  "Sie erklärt den nächsten logischen Schritt und markiert die beteiligten Felder. Sie verrät nicht gleich die Lösung, sondern zeigt zuerst, wo es weitergeht. Daneben liegen ✎ für einen Merkzettel zum Rätsel und ? für die ausführliche Anleitung.":
+    "It explains the next logical step and marks the cells involved. It does not give away the answer at once, it first shows you where to look. Next to it are ✎ for a notepad on this puzzle and ? for the full instructions.",
   "Stufe und Modus": "Level and mode",
   "Hier wählst du zwischen MiZoku 1-9, Into the Pit und Killer-MiZoku. Dahinter liegt auch „Eigenes Rätsel“: ein Sudoku aus der Zeitung abtippen - oder einfach abfotografieren.":
     "This is where you choose between MiZoku 1-9, Into the Pit and Killer MiZoku. Behind it sits “Your own puzzle” too: type in a sudoku from the newspaper - or simply photograph it.",
@@ -1643,13 +1643,13 @@ const EN = {
   "Zelle antippen für den Käfig-Helfer": "Tap a cell for the cage helper",
   "Zelle antippen - dann zeigt der Helfer den Käfig dazu.":
     "Tap a cell - then the helper shows its cage.",
-  "Käfig {0} auf {1}: {2}": "Cage {0} in {1}: {2}",
+  "Käfig {0} auf {1}: {2}": "Cage {0} in {1} cells: {2}",
   "keine mehr möglich": "none left",
   "{0} Kombinationen": "{0} combinations",
   "Sicher im Käfig: {0}": "Certainly in this cage: {0}",
-  "Käfig {0} auf {1} · {2} Kombinationen": "Cage {0} on {1} · {2} combinations",
-  "Käfig {0} auf {1} · eine Kombination": "Cage {0} on {1} · one combination",
-  "Käfig {0} auf {1} · {2} von {3} übrig": "Cage {0} on {1} · {2} of {3} left",
+  "Käfig {0} auf {1} · {2} Kombinationen": "Cage {0} in {1} cells · {2} combinations",
+  "Käfig {0} auf {1} · eine Kombination": "Cage {0} in {1} cells · one combination",
+  "Käfig {0} auf {1} · {2} von {3} übrig": "Cage {0} in {1} cells · {2} of {3} left",
   "Keine Kombination mehr übrig - mit ↺ zurücksetzen.":
     "No combination left - use ↺ to reset.",
   "Daraus folgt noch nichts Festes.": "Nothing definite follows yet.",
@@ -7138,7 +7138,7 @@ const TOUR_SCHRITTE = [
   [".leiste-kopf", "Die Werkzeugzeile",
    "Über der Ziffernleiste: „123“ füllt alle Notizen aus den gesetzten Zahlen. „S“ speichert das laufende Rätsel, „L“ holt es zurück - ein Platz, zum Weglegen und später Weiterspielen. Rechts zwei Farben zum Markieren von Feldern, unabhängig von Ziffern und Notizen."],
   ["#knopfErklaeren", "Die Glühbirne",
-   "Sie erklärt den nächsten logischen Schritt und markiert die beteiligten Felder. Sie verrät nicht die Lösung, sondern zeigt, wie man weiterkommt. Daneben liegen ✎ für einen Merkzettel zum Rätsel und ? für die ausführliche Anleitung."],
+   "Sie erklärt den nächsten logischen Schritt und markiert die beteiligten Felder. Sie verrät nicht gleich die Lösung, sondern zeigt zuerst, wo es weitergeht. Daneben liegen ✎ für einen Merkzettel zum Rätsel und ? für die ausführliche Anleitung."],
   ["#knopfStufe", "Stufe und Modus",
    "Hier wählst du zwischen MiZoku 1-9, Into the Pit und Killer-MiZoku. Dahinter liegt auch „Eigenes Rätsel“: ein Sudoku aus der Zeitung abtippen - oder einfach abfotografieren."],
 ];
@@ -7358,7 +7358,8 @@ function stufeGewaehlt(neu) {
   if (String(neu) === String(schwierigkeitStufe)) return;
   // Numbered levels without quotation marks ("Level 6"), the modes with them
   const beschreibung = (istPitWert(neu) || istKillerWert(neu))
-    ? "„" + stufenName(neu) + "“" : stufenName(neu);
+    ? (sprache === "en" ? "“" + stufenName(neu) + "”" : "„" + stufenName(neu) + "“")
+    : stufenName(neu);
   zeigeMeldung(
     tf("{0} übernehmen und ein neues Rätsel starten? Der aktuelle Fortschritt geht verloren.", beschreibung),
     [
@@ -7883,7 +7884,8 @@ function selbsttest() {
   ergebnisse.push("loesung_gueltig=" + (anzahlLoesungen(probe.loesung, 2) === 1));
   // Time budget: deadline expired at once -> no holes dug, but the result is still a
   // valid, unique (full) grid
-  const knapp = grabeLoecher(40, performance.now());
+  // (1 ms in the past: Firefox rounds its clock, "now" would not count as over yet)
+  const knapp = grabeLoecher(40, performance.now() - 1);
   ergebnisse.push("budget_ok=" + (knapp.leerzellen === 0
     && anzahlLoesungen(knapp.raster, 2) === 1));
   // Into the Pit: stock present, and a drawn puzzle is uniquely solvable AND

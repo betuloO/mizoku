@@ -83,16 +83,27 @@ VORSPANN = """
       }
     }
   };
+  // REAL candidates only: anyone who plays Sudoku spots an impossible note at
+  // once. "123" computes them; in Killer the cage combinations narrow them
+  // down further (otherwise almost every cell would be full of digits).
   const notizen_streuen = (anzahl) => {
+    notizenFuellen();
+    const alle = notizen;
+    notizen = {};
     let gesetzt = 0;
     for (const i of gemischt()) {
       if (gesetzt >= anzahl) break;
-      if (original[i] === 0 && eingaben[i] === 0) {
-        const menge = [];
-        for (let d = 1; d <= 9; d++) if (Math.random() < 0.3) menge.push(d);
-        if (menge.length >= 2) { notizen[i] = menge.slice(0, 4); gesetzt++; }
+      let menge = alle[i] || [];
+      if (killerAktiv) {
+        const [summe, zellen] = killerKaefige[killerGeo.kaefigVon[i]];
+        const fest = zellen.map(z => original[z] || eingaben[z]).filter(w => w);
+        const kombis = kombinationen(summe, zellen.length, new Set())
+          .filter(k => fest.every(w => k.includes(w)));
+        menge = menge.filter(d => kombis.some(k => k.includes(d)));
       }
+      if (menge.length >= 2 && menge.length <= 4) { notizen[i] = menge; gesetzt++; }
     }
+    verlauf = [];
   };
 """
 
@@ -101,7 +112,11 @@ SPIEL_BILDER = {
   starteNeuesSpiel(6);
   await warte(3000);
   fuelle(26); notizen_streuen(14);
-  notizenModus = true; hervorgehoben.clear(); hervorgehoben.add(5);
+  // Highlight the digit that occurs in most notes, so that cells light up
+  const haeufig = d => Object.values(notizen).filter(n => n.includes(d)).length;
+  const ziffer = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    .reduce((a, b) => haeufig(b) > haeufig(a) ? b : a);
+  notizenModus = true; hervorgehoben.clear(); hervorgehoben.add(ziffer);
   gewaehlteZelle = 40;
   zeichne();
 """,

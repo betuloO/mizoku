@@ -143,7 +143,7 @@ class MainWindow(QMainWindow):
         layout = QVBoxLayout()
         layout.setAlignment(Qt.AlignCenter)
         layout.setSpacing(31)
-        layout.setContentsMargins(130, 78, 130, 78)
+        layout.setContentsMargins(130, 40, 130, 40)
 
         title_label = QLabel("MiZoku")
         title_label.setObjectName("titel")
